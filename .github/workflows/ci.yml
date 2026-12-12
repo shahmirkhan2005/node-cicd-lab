@@ -1,11 +1,18 @@
 name: Node.js CI CD Pipeline
 
+name: Node.js CI CD Pipeline
+
 on:
   push:
     branches: [main]
 
   pull_request:
     branches: [main]
+
+  workflow_dispatch:
+
+env:
+  APP_ENV: staging
 
 jobs:
 build:
@@ -53,6 +60,8 @@ build:
         with:
           name: node-cicd-release
           path: deployment/
+          - name: Print Target Environment
+        run: echo "Deploying to ${{ env.APP_ENV }} environment"
 
       - name: Display Deployment Files
         run: ls -R deployment/
