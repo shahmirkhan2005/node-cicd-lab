@@ -1,4 +1,4 @@
-name: Node.js CI Pipeline
+name: Node.js CI CD Pipeline
 
 on:
   push:
@@ -9,7 +9,7 @@ on:
 
 jobs:
   test:
-    name: Run Node.js Tests
+    name: Build and Test Node.js Application
 
     runs-on: ubuntu-latest
 
@@ -27,3 +27,13 @@ jobs:
 
       - name: Run Automated Tests
         run: npm test
+
+      - name: Build Application
+        run: npm run build
+
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: node-cicd-release
+          path: dist/
+          retention-days: 7
