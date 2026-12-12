@@ -8,9 +8,8 @@ on:
     branches: [main]
 
 jobs:
-  test:
-    name: Build and Test Node.js Application
-
+  build:
+    name: Build and Test Application
     runs-on: ubuntu-latest
 
     steps:
@@ -37,3 +36,29 @@ jobs:
           name: node-cicd-release
           path: dist/
           retention-days: 7
+
+  deploy:
+    name: Deploy Application
+    runs-on: ubuntu-latest
+    needs: build
+
+    steps:
+      - name: Download Build Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: node-cicd-release
+          path: deployment/
+
+      - name: Display Deployment Files
+        run: ls -R deployment/
+
+      - name: Verify Deployment Files
+        run: |
+          test -f deployment/app.js
+          test -f deployment/package.json
+          echo "Deployment files verified successfully."
+
+      - name: Start Deployed Application
+        working-directory: deployment
+        run: |
+          node app.js
